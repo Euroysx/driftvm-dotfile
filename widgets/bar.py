@@ -6,7 +6,7 @@ Everything is drawn from characters that follow the pointer (bar_skin.py); Setti
   left    zoom ring and a live radar of the whole canvas (click to fly there)
   tools   apps, widgets, screenshot, record, clipboard, read text, colours, notes, calculator, focus mode
   middle  the focused window, then every open window as its own icon
-  links   weather, network speed, Wi-Fi, Bluetooth, keep awake, updates
+  links   system tray, weather, network speed, Wi-Fi, Bluetooth, keep awake, updates
   right   media, CPU, memory, GPU, volume, mic, brightness, battery, background, clock, settings, power
 
 It hangs from any edge of the screen. At the left or right the same islands stand on top of each other,
@@ -66,6 +66,7 @@ import awmlib as dl  # noqa: E402
 import desktop_data as dd  # noqa: E402
 import gadgets  # noqa: E402
 import bar_date  # noqa: E402
+import tray  # noqa: E402
 import bar_skin as skin  # noqa: E402
 from bar_skin import WARN, ascii_css, css  # noqa: E402
 import lang  # noqa: E402
@@ -381,6 +382,7 @@ class Bar:
                       'weather': self.weather, 'wifi': self.wifi, 'bluetooth': self.bluetooth, 'awake': self.awake,
                       'updates': self.updates, 'background': self.swatch, 'date': self.date, 'mic': self.mic,
                       'brightness': self.light, 'power': self.power, **self.kit}
+        self.parts['tray'] = self.tray.box
         self.want(power=True, **dict.fromkeys(self.kit, True))
         self.dress()
 
@@ -484,7 +486,8 @@ class Bar:
         self.updates = button(self.up_ring, '', toggle('updates'))
         self.cards.update(weather=self.weather, network=self.speed, wifi=self.wifi, bluetooth=self.bluetooth,
                           updates=self.updates)
-        self.link_parts = (self.weather, self.speed, self.wifi, self.bluetooth, self.awake, self.updates)
+        self.tray = tray.Tray(self, line(1), SIDE)
+        self.link_parts = (self.tray.box, self.weather, self.speed, self.wifi, self.bluetooth, self.awake, self.updates)
         for w in self.link_parts:
             w.set_visible(False)
         return self.island(*self.link_parts, spacing=2)

@@ -185,6 +185,7 @@ WORDS = {
     'Focus mode': '集中モード',
     'Radar': 'レーダー',
     'Title': 'タイトル',
+    'System tray': 'システムトレイ',
     'App icons': 'アプリアイコン',
     'Background': '背景',
     'CPU, RAM': 'CPU・RAM',

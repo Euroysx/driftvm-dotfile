@@ -185,6 +185,7 @@ WORDS = {
     'Focus mode': '专注模式',
     'Radar': '雷达',
     'Title': '窗口标题',
+    'System tray': '系统托盘',
     'App icons': '应用图标',
     'Background': '背景',
     'CPU, RAM': 'CPU、内存',

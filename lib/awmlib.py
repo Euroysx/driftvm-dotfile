@@ -844,11 +844,11 @@ BAR_GROUPS = {
     'Canvas': {'radar': 'Radar', 'title': 'Title', 'apps': 'App icons', 'background': 'Background'},
     'Status': {'media': 'Media', 'stats': 'CPU, RAM', 'gpu': 'GPU', 'speed': 'Net speed', 'wifi': 'Wi-Fi', 'bluetooth': 'Bluetooth',
                'weather': 'Weather', 'updates': 'Updates', 'awake': 'Keep awake', 'volume': 'Volume', 'mic': 'Mic',
-               'brightness': 'Brightness', 'battery': 'Battery', 'date': 'Date', 'power': 'Power'},
+               'brightness': 'Brightness', 'battery': 'Battery', 'date': 'Date', 'power': 'Power', 'tray': 'System tray'},
 }
 BAR_PARTS = {name: text for group in BAR_GROUPS.values() for name, text in group.items()}
 
-BAR_FEW = {'launcher', 'snip', 'apps', 'volume', 'battery', 'wifi', 'date', 'power'}
+BAR_FEW = {'launcher', 'snip', 'apps', 'tray', 'volume', 'battery', 'wifi', 'date', 'power'}
 
 
 def bar_hidden() -> set:

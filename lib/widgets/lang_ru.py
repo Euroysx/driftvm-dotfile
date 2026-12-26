@@ -186,6 +186,7 @@ WORDS = {
     'Focus mode': 'Режим фокуса',
     'Radar': 'Радар',
     'Title': 'Заголовок',
+    'System tray': 'Системный лоток',
     'App icons': 'Значки окон',
     'Background': 'Фон',
     'CPU, RAM': 'CPU, память',

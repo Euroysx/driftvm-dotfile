@@ -185,6 +185,7 @@ WORDS = {
     'Focus mode': 'وضع التركيز',
     'Radar': 'الرادار',
     'Title': 'العنوان',
+    'System tray': 'علبة النظام',
     'App icons': 'الأيقونات',
     'Background': 'الخلفية',
     'CPU, RAM': 'CPU، RAM',

@@ -185,6 +185,7 @@ WORDS = {
     'Focus mode': 'Mode focus',
     'Radar': 'Radar',
     'Title': 'Titre',
+    'System tray': 'Zone de notification',
     'App icons': 'Icônes',
     'Background': 'Fond',
     'CPU, RAM': 'CPU, RAM',
