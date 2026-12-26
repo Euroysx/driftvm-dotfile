@@ -193,7 +193,13 @@ class Item:
         self.menu = get('Menu', 'o')
         self.only_menu = get('ItemIsMenu', 'b')
         title = get('Title') or get('Id') or self.name
-        self.button.set_tooltip_text(lang.own(title[:100]))
+        # Electron often supplies an implementation ID instead of a title.
+        app, marker, number = title.rpartition('_status_icon_')
+        if app and marker and number.isdecimal():
+            title = app[:1].upper() + app[1:]
+        self.title = lang.own(title[:100])
+        if not self.popup:
+            self.button.set_tooltip_text(self.title)
         attention = get('Status') == 'NeedsAttention'
         self.button.set_css_classes(['tool', 'hot'] if attention else ['tool'])
         if not (attention and icon(self.image, props, 'AttentionIcon') or icon(self.image, props, 'Icon')):
@@ -219,6 +225,8 @@ class Item:
             self.popup.popdown()
             return
         pop = self.popup = Gtk.Popover(position=self.tray.position, has_arrow=False)
+        # A delayed hover tip would otherwise cover the first menu action.
+        self.button.set_tooltip_text(None)
         pop.set_parent(self.button)
         pop.connect('closed', self.closed)
         self.page(pop, self.menu, [0])
@@ -226,6 +234,8 @@ class Item:
     def closed(self, pop):
         if pop is self.popup:
             self.popup = None
+            if self.sub:
+                self.button.set_tooltip_text(self.title)
         pop.unparent()
 
     def page(self, pop, path, trail):

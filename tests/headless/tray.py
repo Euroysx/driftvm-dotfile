@@ -65,6 +65,7 @@ def probe(out):
     g = {'__name__': 'bar', '__file__': str(path)}
     exec(compile(path.read_text(), str(path), 'exec'), g)
     g['Gtk'].init()
+    g['lang'].follow(mirror=False)
     bar = g['Bar']()
 
     def note():
@@ -81,7 +82,8 @@ def probe(out):
                 surface = pop.get_surface()
                 row = pop.get_child().get_child().get_child().get_first_child()
                 _, b = row.compute_bounds(pop)
-                data['readable'] = b.get_width() >= 100 and not row.get_child().get_layout().is_ellipsized()
+                data['readable'] = (b.get_width() >= 100 and not row.get_child().get_layout().is_ellipsized()
+                                    and not item.button.get_tooltip_text())
                 data['quit'] = [round(x + surface.get_position_x() + b.get_x() + b.get_width()/2),
                                 round(y + surface.get_position_y() + b.get_y() + b.get_height()/2)]
         out.with_suffix('.new').write_text(json.dumps(data))
